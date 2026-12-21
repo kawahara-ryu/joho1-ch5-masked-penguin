@@ -26,6 +26,7 @@
             <div class="hp-box">
                 <div class="hp-sub">情報I・第5章 // 3-HERO PUSH &amp; 4-LAMP NETWORK GATE</div>
                 <h1>マスクドペンギン倶楽部 〜激突ネットワークランド〜</h1>
+                <div class="hero-banner-wrap"><img src="./hero_banner.jpg" alt="マスクドペンギン倶楽部 激突ネットワークランド 看板イラスト" class="hero-banner-img"></div>
                 <p class="hp-lead">3体のヒーローを切り替えて「押し合い体当たり」でネットワーク怪人を撃破！稼いだ資金で改造ラボを使い、TCP/IP 4層ランプを全点灯させよう！</p>
                 <div class="hero-trio">
                     <button type="button" class="hero-card active" data-h="0" onclick="pickHero(0)">
@@ -161,6 +162,7 @@
         <section id="screen-clear" class="screen">
             <div class="hp-box">
                 <h2>🏆 NETWORK LAND ALL CLEAR!!</h2>
+                <div class="hero-banner-wrap clear-banner"><img src="./hero_banner.jpg" alt="マスクドペンギン倶楽部 激突ネットワークランド クリア記念バナー" class="hero-banner-img"></div>
                 <div class="clear-stats">
                     <div class="c-stat"><span>撃破怪人</span><strong id="clear-kills">0/3</strong></div>
                     <div class="c-stat"><span>残資金</span><strong id="clear-yen">¥300</strong></div>
@@ -176,11 +178,13 @@
         </section>
     </main>
 
+    <script>window.LEGO_ENHANCE_CFG = {"bgmTheme": "hero", "guides": {"stage-1": {"text": "怪人の弱点に合うヒーローを選んで攻撃！資金が貯まったら改造ラボで回復・チケット購入！", "target": "#s1-hero-bar"}, "stage-2": {"text": "TCP/IP 4つの階層ランプを全点灯させて、ルータの転送ループ障害を見抜こう！", "target": "#lamp-gate"}, "stage-3": {"text": "URL入力→DNS問合せ→HTTP要求→応答コードの順番を確認しよう！", "target": "#s3-checks"}, "stage-4": {"text": "共テ6問に挑戦！迷ったら「💡 絞込ガイド」で誤答2択をカットして根拠を読もう！", "target": "#quiz-list"}}};</script>
     <script src="./lego-audio.js"></script>
     <script src="./lego-ui.js"></script>
     <script src="./lego-pixel-world.js"></script>
     <script src="./lego-calc.js"></script>
     <script src="./lego-ninjutsu.js"></script>
     <script src="./main.js"></script>
+    <script src="./lego-review.js"></script>
 </body>
 </html>
