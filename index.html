@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マスクドペンギン倶楽部 〜激突ネットワークランド〜</title>
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-pixel-world.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="hp-hud">
+        <div class="hp-stat"><span>HERO</span><strong id="hp-hero-name">ペンギン1号</strong></div>
+        <div class="hp-stat"><span>LIFE</span><strong id="hp-life">100</strong></div>
+        <div class="hp-stat"><span>TECH</span><strong id="hp-tech">50</strong></div>
+        <div class="hp-stat"><span>資金</span><strong id="hp-yen">¥300</strong></div>
+        <div class="hp-stat"><span>撃破</span><strong id="hp-kills">0/3</strong></div>
+        <div class="hp-tools">
+            <button type="button" class="hp-btn" onclick="toraModal.open()">📘 虎の巻</button>
+            <button type="button" id="btn-audio" class="hp-btn" onclick="toggleAudio()">🔇 OFF</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section id="screen-title" class="screen active">
+            <div class="hp-box">
+                <div class="hp-sub">情報I・第5章 // 3-HERO PUSH &amp; 4-LAMP NETWORK GATE</div>
+                <h1>マスクドペンギン倶楽部 〜激突ネットワークランド〜</h1>
+                <p class="hp-lead">3体のヒーローを切り替えて「押し合い体当たり」でネットワーク怪人を撃破！稼いだ資金で改造ラボを使い、TCP/IP 4層ランプを全点灯させよう！</p>
+                <div class="hero-trio">
+                    <button type="button" class="hero-card active" data-h="0" onclick="pickHero(0)">
+                        <canvas id="t-hero-0" width="48" height="48"></canvas>
+                        <strong>ペンギン1号</strong><small>HTTP / Web担当</small>
+                    </button>
+                    <button type="button" class="hero-card" data-h="1" onclick="pickHero(1)">
+                        <canvas id="t-hero-1" width="48" height="48"></canvas>
+                        <strong>たこ焼き2号</strong><small>ルータ / IP担当</small>
+                    </button>
+                    <button type="button" class="hero-card" data-h="2" onclick="pickHero(2)">
+                        <canvas id="t-hero-2" width="48" height="48"></canvas>
+                        <strong>おにぎり3号</strong><small>DNS / 防御担当</small>
+                    </button>
+                </div>
+                <div class="hp-mutter"><strong>ペンギン1号：</strong>「正義のヒーローも時給1,100円ペン…資金が足りないと関所の扉が開かない世知辛い世界ペン…」</div>
+                <div class="hp-actions">
+                    <button type="button" id="btn-start" class="hp-btn primary hp-pulse" onclick="startApp()">▶ 激突ランドへ出撃！</button>
+                    <button type="button" class="hp-btn" onclick="toraModal.open()">📘 虎の巻（図解）</button>
+                    <button type="button" class="hp-btn" onclick="startAtStage(4)">📝 共通テスト演習(6問)</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-play" class="screen">
+            <nav class="st-tabs" aria-label="ステージ一覧">
+                <button type="button" class="st-tab active" data-st="1" onclick="switchStage(1)">1. 押し合い戦</button>
+                <button type="button" class="st-tab" data-st="2" onclick="switchStage(2)">2. 4層ランプ扉</button>
+                <button type="button" class="st-tab" data-st="3" onclick="switchStage(3)">3. Web通信順</button>
+                <button type="button" class="st-tab" data-st="4" onclick="switchStage(4)">4. 共テ演習(6問)</button>
+            </nav>
+
+            <!-- S1: 押し合い体当たりバトル ＆ 改造ラボ -->
+            <div id="stage-1" class="stage-pane active">
+                <div class="hp-box">
+                    <div class="stage-head">
+                        <h2>⚡ S1：押し合い体当たりバトル ＆ 改造ラボ</h2>
+                        <span class="st-badge" id="badge-s1">撃破 0/3</span>
+                    </div>
+                    <div class="hero-switch-bar" id="s1-hero-bar">
+                        <button type="button" class="hp-chip active" data-h="0" onclick="pickHero(0)">🐧 ペンギン1号(HTTP)</button>
+                        <button type="button" class="hp-chip" data-h="1" onclick="pickHero(1)">🐙 たこ焼き2号(IP)</button>
+                        <button type="button" class="hp-chip" data-h="2" onclick="pickHero(2)">🍙 おにぎり3号(DNS)</button>
+                    </div>
+                    <canvas id="push-cv" width="560" height="170"></canvas>
+                    <div class="push-bar-wrap">
+                        <div class="push-bar-fill" id="push-fill" style="width:50%;"></div>
+                        <span id="push-lbl">押し合いゲージ 50%</span>
+                    </div>
+                    <div id="s1-battle-box" class="battle-card"></div>
+                    <div class="shop-row">
+                        <button type="button" id="btn-shop-heal" class="hp-btn emerald" onclick="buyHeal()">🔧 改造ラボ：LIFE全回復 (¥100)</button>
+                        <button type="button" id="btn-shop-hint" class="hp-btn" onclick="buyTicket()">🎫 助っ人チケット：誤答カット (¥150)</button>
+                    </div>
+                    <div class="hp-mutter mini" id="s1-msg">正解で怪人を右の壁へ押し込んで撃破！相性一致ヒーローなら一撃必殺ペン！</div>
+                    <div class="stage-footer">
+                        <button type="button" class="hp-btn primary" onclick="switchStage(2)">次へ：S2 TCP/IP 4層ランプ扉 ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: TCP/IP 4層ランプ扉 ＆ 経路制御表 -->
+            <div id="stage-2" class="stage-pane">
+                <div class="hp-box">
+                    <div class="stage-head">
+                        <h2>🚪 S2：TCP/IP 4層ランプ関所 ＆ ルータ経路表</h2>
+                        <span class="st-badge" id="badge-s2">0/4 点灯</span>
+                    </div>
+                    <p class="hp-lead">4つの階層ランプをすべて正しく点灯させると関所ゲートが開きます！</p>
+                    <div class="lamp-gate" id="lamp-gate"></div>
+                    <div class="route-box">
+                        <svg viewBox="0 0 460 110" width="100%" style="max-width:460px;" role="img" aria-label="ルータ転送ループ図">
+                            <rect x="18" y="34" width="76" height="40" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/><text x="56" y="58" fill="#FFF" font-size="11" font-weight="bold" text-anchor="middle">端末Ⅰ</text>
+                            <line x1="94" y1="54" x2="148" y2="54" stroke="#FACC15" stroke-width="2.5"/>
+                            <circle cx="172" cy="54" r="24" fill="#0F172A" stroke="#10B981" stroke-width="2.5"/><text x="172" y="58" fill="#6EE7B7" font-size="11" font-weight="bold" text-anchor="middle">ルータA</text>
+                            <line x1="196" y1="44" x2="264" y2="44" stroke="#EF4444" stroke-width="2.5"/><text x="230" y="36" fill="#FCA5A5" font-size="9" text-anchor="middle">→B</text>
+                            <line x1="264" y1="64" x2="196" y2="64" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3"/><text x="230" y="80" fill="#FCA5A5" font-size="9" text-anchor="middle">→A?</text>
+                            <circle cx="288" cy="54" r="24" fill="#0F172A" stroke="#E11D48" stroke-width="2.5"/><text x="288" y="58" fill="#FDA4AF" font-size="11" font-weight="bold" text-anchor="middle">ルータB</text>
+                            <line x1="312" y1="54" x2="366" y2="54" stroke="#64748B" stroke-width="2"/>
+                            <rect x="366" y="34" width="76" height="40" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/><text x="404" y="58" fill="#FFF" font-size="11" font-weight="bold" text-anchor="middle">端末Ⅳ</text>
+                        </svg>
+                        <div id="s2-route-quiz"></div>
+                    </div>
+                    <div class="stage-footer">
+                        <button type="button" class="hp-btn" onclick="switchStage(1)">◀ S1</button>
+                        <button type="button" class="hp-btn primary" onclick="switchStage(3)">次へ：S3 Web通信フロー ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: Web閲覧の通信フロー -->
+            <div id="stage-3" class="stage-pane">
+                <div class="hp-box">
+                    <div class="stage-head">
+                        <h2>🌐 S3：Webページ閲覧の通信手順＆ステータスコード</h2>
+                        <span class="st-badge" id="badge-s3">未クリア</span>
+                    </div>
+                    <div class="flow-svg-box">
+                        <svg viewBox="0 0 460 88" width="100%" style="max-width:460px;" role="img" aria-label="Web通信手順図">
+                            <rect x="10" y="20" width="90" height="44" rx="6" fill="#1E3A8A" stroke="#38BDF8"/><text x="55" y="46" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">①DNS問合せ</text>
+                            <text x="110" y="46" fill="#FACC15" font-size="14">→</text>
+                            <rect x="126" y="20" width="90" height="44" rx="6" fill="#065F46" stroke="#10B981"/><text x="171" y="46" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">②ルータ転送</text>
+                            <text x="226" y="46" fill="#FACC15" font-size="14">→</text>
+                            <rect x="242" y="20" width="94" height="44" rx="6" fill="#881337" stroke="#FB7185"/><text x="289" y="46" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">③HTTP要求</text>
+                            <text x="346" y="46" fill="#FACC15" font-size="14">→</text>
+                            <rect x="362" y="20" width="88" height="44" rx="6" fill="#78350F" stroke="#FACC15"/><text x="406" y="46" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">④応答コード</text>
+                        </svg>
+                    </div>
+                    <div id="s3-checks" class="check-grid"></div>
+                    <div class="stage-footer">
+                        <button type="button" class="hp-btn" onclick="switchStage(2)">◀ S2</button>
+                        <button type="button" class="hp-btn primary" onclick="switchStage(4)">次へ：S4 共テ演習(6問) ▶</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: 共通テスト実戦演習（6問） -->
+            <div id="stage-4" class="stage-pane">
+                <div class="hp-box">
+                    <div class="stage-head">
+                        <h2>📝 S4：共通テスト実戦演習（全6問・図解＆絞込ガイド）</h2>
+                        <span class="st-badge" id="badge-s4">0 / 6 問</span>
+                    </div>
+                    <p class="hp-lead">全6問すべて中立SVG図解付き・<code>💡 絞込ガイド</code>（誤答2択カット＆理由）対応！</p>
+                    <div id="quiz-list"></div>
+                    <div class="hp-actions" style="margin-top:12px;">
+                        <button type="button" id="btn-finish-game" class="hp-btn primary" onclick="showClear()">🏆 ネットワーク制覇＆あいことば</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-clear" class="screen">
+            <div class="hp-box">
+                <h2>🏆 NETWORK LAND ALL CLEAR!!</h2>
+                <div class="clear-stats">
+                    <div class="c-stat"><span>撃破怪人</span><strong id="clear-kills">0/3</strong></div>
+                    <div class="c-stat"><span>残資金</span><strong id="clear-yen">¥300</strong></div>
+                    <div class="c-stat"><span>共テ演習</span><strong id="clear-quiz">0/6</strong></div>
+                </div>
+                <div class="hp-mutter"><strong>ペンギン1号：</strong>「関所の4層ランプも全部点いたペン…賞金で氷山サウナ行って14時間溶けるペン…」</div>
+                <div id="passcode-slot"></div>
+                <div class="hp-actions" style="margin-top:12px;">
+                    <button type="button" class="hp-btn primary" onclick="switchStage(4); showScreen('screen-play');">📝 演習を見直す</button>
+                    <button type="button" class="hp-btn" onclick="restartApp()">🔁 タイトルへ戻る</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./lego-audio.js"></script>
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-pixel-world.js"></script>
+    <script src="./lego-calc.js"></script>
+    <script src="./lego-ninjutsu.js"></script>
+    <script src="./main.js"></script>
+</body>
+</html>
