@@ -235,7 +235,19 @@ const quizDataRaw = [
     {
         title: 'Q1. 主要プロトコルの役割（2025第1回共テ模試型）',
         text: '図の4層構成において、ブラウザとWebサーバ間でデータをやり取りするためのプロトコルはどれか。',
-        svg: '<svg viewBox="0 0 380 62" width="100%" style="max-width:380px;"><rect x="14" y="12" width="80" height="36" rx="5" fill="#1E3A8A" stroke="#38BDF8"/><text x="54" y="34" fill="#FFF" font-size="11" text-anchor="middle">HTTP</text><rect x="104" y="12" width="80" height="36" rx="5" fill="#065F46" stroke="#10B981"/><text x="144" y="34" fill="#FFF" font-size="11" text-anchor="middle">TCP</text><rect x="194" y="12" width="80" height="36" rx="5" fill="#881337" stroke="#FB7185"/><text x="234" y="34" fill="#FFF" font-size="11" text-anchor="middle">IP</text><rect x="284" y="12" width="80" height="36" rx="5" fill="#78350F" stroke="#FACC15"/><text x="324" y="34" fill="#FEF08A" font-size="11" text-anchor="middle">DNS</text></svg>',
+        guideHint: '「ブラウザ ⇔ Webサーバ間のページ送受信」を担当するアプリケーション層のプロトコルを選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表1：TCP/IP 4層モデルと主要プロトコル対応表</div>
+        <table class="mock-tbl">
+            <thead><tr><th>階層</th><th>主なプロトコル</th><th>担当する役割</th></tr></thead>
+            <tbody>
+                <tr><td>アプリケーション層</td><td class="q-blank" data-reveal="HTTP / DNS">［ ？ ］</td><td>Webページ送受信 / 名前解決</td></tr>
+                <tr><td>トランスポート層</td><td>TCP / UDP</td><td>データの分割・順序制御・信頼性</td></tr>
+                <tr><td>インターネット層</td><td>IP</td><td>宛先IPアドレスへの経路配送</td></tr>
+                <tr><td>ネットワークIF層</td><td>Ethernet / Wi-Fi</td><td>物理回線・電波の信号伝送</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['IPでWebページを送受信', 'HTTPでページを送受信', 'TCPで名前解決だけを実行', 'DNSでパケットを直接分割'],
         ans: 1, exp: 'ブラウザとWebサーバのやり取りは HTTP、分割制御は TCP/UDP、宛先IP配送は IP、名前解決は DNS です。',
         elimReasons: {
@@ -247,7 +259,20 @@ const quizDataRaw = [
     {
         title: 'Q2. HTTPステータスコードの判定',
         text: '図のログ記録から、<code>404</code> と <code>500</code> の意味の正しい組合せはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><text x="190" y="23" fill="#FDE047" font-size="11" font-family="Consolas" text-anchor="middle">GET /map.png → 404</text><text x="190" y="43" fill="#FDA4AF" font-size="11" font-family="Consolas" text-anchor="middle">POST /login → 500</text></svg>',
+        guideHint: '「404 Not Found（見つからない）」と「500 Server Error（サーバ内部障害）」を正確に組み合わせよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 プログラム2：Webアクセスログ抜粋 ＆ ステータス分類表</div>
+        <div class="mock-dncl" style="margin-bottom:7px;">
+            <div class="mock-dncl-head">access.log（HTTP応答記録）</div>
+            <pre class="mock-dncl-body"><span class="mock-ln">01</span>GET  /index.html  → <span class="num">200</span> OK
+<span class="mock-ln">02</span>GET  /map.png     → <span class="num">404</span> Not Found
+<span class="mock-ln">03</span>POST /login       → <span class="num">500</span> Internal Server Error</pre>
+        </div>
+        <table class="mock-tbl">
+            <thead><tr><th>番号帯</th><th>200番台</th><th>400番台 (404)</th><th>500番台 (500)</th></tr></thead>
+            <tbody><tr><th>意味</th><td class="ok-mark">正常成功</td><td class="q-blank" data-reveal="未発見">［ ？ ］</td><td class="q-blank" data-reveal="サーバ障害">［ ？ ］</td></tr></tbody>
+        </table>
+    </div>`,
         opts: ['404は成功・500は未発見', '404は未発見・500は障害', '404は障害・500は未発見', '両方とも正常完了の番号'],
         ans: 1, exp: '200番台が成功、404がファイル未発見（要求側）、500がサーバ内部障害です。',
         elimReasons: {
@@ -259,7 +284,37 @@ const quizDataRaw = [
     {
         title: 'Q3. ルータ転送表とループ障害（2026年6月進研模試型）',
         text: '図の転送表で「端末Ⅰ→端末Ⅳ」が永久に届かない原因として最も適切なものはどれか。',
-        svg: '<svg viewBox="0 0 380 60" width="100%" style="max-width:380px;"><rect x="24" y="16" width="76" height="28" rx="4" fill="#1E293B" stroke="#10B981"/><text x="62" y="34" fill="#FFF" font-size="10" text-anchor="middle">A: Ⅳ→B</text><text x="130" y="35" fill="#EF4444" font-size="14">⇄</text><rect x="160" y="16" width="76" height="28" rx="4" fill="#1E293B" stroke="#E11D48"/><text x="198" y="34" fill="#FFF" font-size="10" text-anchor="middle">B: Ⅳ→A</text><text x="305" y="34" fill="#94A3B8" font-size="10" text-anchor="middle">端末Ⅳに未到達</text></svg>',
+        guideHint: '転送表を見ると A が B へ、B がまた A へ送り返しているよ！この現象を何と呼ぶかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図3：ルータA・Bの転送表とルーティングループ</div>
+        <div class="mock-vis-dual">
+            <div class="mock-tbl-box">
+                <div class="mock-tbl-head">転送表（宛先: 端末Ⅳ）</div>
+                <table class="mock-tbl">
+                    <thead><tr><th>ルータ</th><th>宛先Ⅳの次ホップ</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>ルータA</strong></td><td class="ng-mark">→ ルータB</td></tr>
+                        <tr><td><strong>ルータB</strong></td><td class="ng-mark">→ ルータA</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mock-vis-svg-box">
+                <svg viewBox="0 0 320 96" role="img" aria-label="ルータAとBの転送ループ図">
+                    <rect x="0" y="0" width="320" height="96" rx="6" fill="#0B152B"/>
+                    <rect x="20" y="28" width="84" height="38" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+                    <text x="62" y="51" fill="#E0F2FE" font-size="12" font-weight="bold" text-anchor="middle">ルータA</text>
+                    <rect x="150" y="28" width="84" height="38" rx="7" fill="#1E293B" stroke="#FB7185" stroke-width="2"/>
+                    <text x="192" y="51" fill="#FFE4E6" font-size="12" font-weight="bold" text-anchor="middle">ルータB</text>
+                    <path d="M 104 38 L 148 38" stroke="#FACC15" stroke-width="2.5"/>
+                    <path d="M 148 56 L 104 56" stroke="#EF4444" stroke-width="2.5"/>
+                    <text x="126" y="31" fill="#FEF08A" font-size="9.5" text-anchor="middle">→</text>
+                    <text x="126" y="70" fill="#FCA5A5" font-size="9.5" text-anchor="middle">←</text>
+                    <rect x="252" y="28" width="54" height="38" rx="7" fill="#0F172A" stroke="#64748B" stroke-dasharray="4 2"/>
+                    <text x="279" y="51" fill="#94A3B8" font-size="10.5" text-anchor="middle">端末Ⅳ</text>
+                </svg>
+            </div>
+        </div>
+    </div>`,
         opts: ['DNSが暗号鍵を削除したため', 'AとBの間で循環が発生のため', 'ハブがIPを自動割当したため', 'TCPが2進数を逆順にしたため'],
         ans: 1, exp: 'ルータAがBへ、BがAへ相互に転送する設定のためパケットが循環（ループ）して宛先へ届きません。',
         elimReasons: {
@@ -271,7 +326,26 @@ const quizDataRaw = [
     {
         title: 'Q4. Web閲覧の通信手順（2025年9月進研模試型）',
         text: '図のシーケンスで、URLからIPアドレスを調べるために最初に行う処理はどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="16" y="12" width="104" height="32" rx="4" fill="#1E3A8A" stroke="#38BDF8"/><text x="68" y="32" fill="#FFF" font-size="10" text-anchor="middle">端末α(URL入力)</text><text x="134" y="33" fill="#FACC15">→</text><rect x="150" y="12" width="90" height="32" rx="4" fill="#065F46" stroke="#10B981"/><text x="195" y="32" fill="#FFF" font-size="10" text-anchor="middle">[ ? ] 問合せ</text><text x="254" y="33" fill="#FACC15">→</text><rect x="270" y="12" width="94" height="32" rx="4" fill="#881337" stroke="#FB7185"/><text x="317" y="32" fill="#FFF" font-size="10" text-anchor="middle">Webサーバ接続</text></svg>',
+        guideHint: 'ドメイン名（文字の住所）をIPアドレス（数字の住所）に変換する「電話帳サーバ」はどれかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図4：URL入力からWebページ表示までの手順</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 98" role="img" aria-label="URLからDNSでIP解決してWebサーバ接続する流れ">
+                <rect x="0" y="0" width="560" height="98" rx="6" fill="#0B152B"/>
+                <rect x="18" y="24" width="132" height="46" rx="7" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+                <text x="84" y="45" fill="#FFF" font-size="11.5" font-weight="bold" text-anchor="middle">① 端末α</text>
+                <text x="84" y="61" fill="#BAE6FD" font-size="9.5" text-anchor="middle">URL（ドメイン名）入力</text>
+                <text x="166" y="52" fill="#FACC15" font-size="18">→</text>
+                <rect x="182" y="24" width="160" height="46" rx="7" fill="#78350F" stroke="#FACC15" stroke-width="2"/>
+                <text x="262" y="45" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">② ［ ？ ］へ問合せ</text>
+                <text x="262" y="61" fill="#FDE68A" font-size="9.5" text-anchor="middle">ドメイン名 ⇄ IPアドレス</text>
+                <text x="358" y="52" fill="#FACC15" font-size="18">→</text>
+                <rect x="374" y="24" width="168" height="46" rx="7" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                <text x="458" y="45" fill="#DCFCE7" font-size="11.5" font-weight="bold" text-anchor="middle">③ Webサーバ接続</text>
+                <text x="458" y="61" fill="#86EFAC" font-size="9.5" text-anchor="middle">取得したIP宛にHTTP要求</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['SMTPサーバへメール送信する', 'DNSサーバへIPを問い合わせ', 'プリンタへ出力信号を送るよ', 'DHCPで画像ファイルを圧縮'],
         ans: 1, exp: 'ドメイン名だけでは接続先を特定できないため、まず DNS サーバで IP アドレスを調べます。',
         elimReasons: {
@@ -283,7 +357,18 @@ const quizDataRaw = [
     {
         title: 'Q5. DHCP と NAT の働き',
         text: '図の家庭内LANルータにおいて、IPアドレスを端末へ自動割当する仕組みはどれか。',
-        svg: '<svg viewBox="0 0 380 58" width="100%" style="max-width:380px;"><rect x="20" y="14" width="120" height="30" rx="5" fill="#1E293B" stroke="#FACC15"/><text x="80" y="33" fill="#FEF08A" font-size="10" text-anchor="middle">ルータ(自動配布)</text><text x="160" y="34" fill="#10B981">→</text><rect x="180" y="14" width="180" height="30" rx="5" fill="#0F172A" stroke="#38BDF8"/><text x="270" y="33" fill="#93C5FD" font-size="10" text-anchor="middle">スマホ / PC (IP自動設定)</text></svg>',
+        guideHint: 'SMTP・POP3・IMAP はすべてメール関係だよ！残り1つがIPアドレスを配る仕組み。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表5：ルータ・メール関連プロトコルの役割比較</div>
+        <table class="mock-tbl">
+            <thead><tr><th>プロトコル名</th><th>主な役割</th></tr></thead>
+            <tbody>
+                <tr><td><strong>DHCP</strong></td><td class="q-blank" data-reveal="IP自動割当">［ ？ ］</td></tr>
+                <tr><td><strong>SMTP</strong></td><td>電子メールの送信</td></tr>
+                <tr><td><strong>POP3 / IMAP</strong></td><td>電子メールの受信</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['SMTPでIPを配布する', 'DHCPでIPを配布する', 'POP3でIPを配布する', 'IMAPでIPを配布する'],
         ans: 1, exp: 'DHCPがIPアドレスの自動割り当て、SMTP=メール送信、POP3/IMAP=メール受信です。',
         elimReasons: {
@@ -295,7 +380,17 @@ const quizDataRaw = [
     {
         title: 'Q6. HTTPS の安全性',
         text: '図のように <code>http://</code> ではなく <code>https://</code> を使う主な目的はどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><rect x="24" y="12" width="144" height="32" rx="5" fill="#1E293B" stroke="#64748B"/><text x="96" y="32" fill="#FDA4AF" font-size="10" text-anchor="middle">HTTP: 平文（盗聴リスク）</text><rect x="212" y="12" width="144" height="32" rx="5" fill="#052E16" stroke="#10B981"/><text x="284" y="32" fill="#6EE7B7" font-size="10" text-anchor="middle">HTTPS: 暗号化通信</text></svg>',
+        guideHint: '通信経路を暗号化することでどんな脅威（盗聴・改ざん等）を防げるか選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表6：HTTP と HTTPS（TLS暗号化）のセキュリティ比較</div>
+        <table class="mock-tbl">
+            <thead><tr><th>方式</th><th>経路上のデータ</th><th>盗聴・改ざんリスク</th></tr></thead>
+            <tbody>
+                <tr><td><code>http://</code></td><td>平文（そのまま丸見え）</td><td class="ng-mark">高い（危険）</td></tr>
+                <tr><td><code>https://</code></td><td>TLSで暗号化</td><td class="ok-mark">防げる（安全）</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['通信料を必ず無料にするため', '通信内容の盗聴や改ざん防止', 'HTMLファイルを自動削除する', 'IPアドレスを永久固定するよ'],
         ans: 1, exp: 'HTTPS（HTTP over TLS）により通信経路を暗号化し、盗聴・改ざん・なりすましを防ぎます。',
         elimReasons: {
